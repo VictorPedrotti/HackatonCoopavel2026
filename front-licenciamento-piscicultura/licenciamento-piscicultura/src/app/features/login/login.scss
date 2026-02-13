@@ -1,0 +1,157 @@
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.login-container {
+  display: flex;
+  height: 100%;
+  background: #252b42; 
+}
+
+.login-panel-left {
+  flex: 0 0 45%;
+  background: linear-gradient(to bottom, var(--p-blue-700), var(--p-blue-600)); 
+  color: #fff;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.login-panel-left .content h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.login-panel-left .content p {
+  font-size: 1rem;
+}
+
+.login-panel-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f8f8;
+  padding: 2rem;
+}
+
+.form-container {
+  max-width: 450px;
+  width: 100%;
+}
+
+:host ::ng-deep .p-card {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  border: none;
+  border-radius: 1rem !important;
+
+  .p-card-body {
+    padding: 1rem 3rem 3rem 3rem !important;
+  }
+
+  .p-card-content {
+    padding: 0 !important;
+  }
+}
+
+.header-card {
+  text-align: center;
+  padding-top: 2rem;
+}
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-content label {
+  margin-top: 1rem;
+}
+
+.password-input-container {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-container .lock-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem; 
+  transform: translateY(-50%);
+  color: #aaa;
+}
+
+.password-input-container .eye-icon {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  color: #aaa;
+  cursor: pointer;
+}
+
+.password-input-container ::ng-deep .p-inputtext {
+  padding-left: 2.5rem !important; 
+  padding-right: 2.5rem !important; 
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.lembrar-login {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.forgot-password {
+  color: var(--p-blue-500);
+  font-weight: 600;
+}
+
+:host ::ng-deep .p-inputtext,
+:host ::ng-deep .p-button {
+  width: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+  
+  .login-panel-left {
+    display: none;
+  }
+
+  .login-panel-right {
+    padding: 2rem;
+  }
+}
+
+.login-error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: var(--p-red-50); 
+  border: 1px solid var(--p-red-200);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+:host ::ng-deep .p-button.p-button-loading .p-button-loading-icon {
+  position: relative;
+  bottom: 4px; 
+}

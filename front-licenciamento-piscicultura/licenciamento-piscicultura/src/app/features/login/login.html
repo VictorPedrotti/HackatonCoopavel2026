@@ -1,0 +1,63 @@
+<div class="login-container">
+  <div class="login-panel-left">
+    <div class="content">
+      <h1>Lorem Ipsum</h1>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
+        magna aliqua.
+      </p>
+    </div>
+  </div>
+
+  <div class="login-panel-right">
+    <form [formGroup]="loginForm" (ngSubmit)="login()" class="form-container">
+      <p-card>
+        <ng-template pTemplate="header">
+          <div class="header-card">
+            <h2>Bem vindo</h2>
+            <p>Realize o login para acessar seu</p>
+            <p>dashboard de controle</p>
+          </div>
+        </ng-template>
+
+        <div class="form-content">
+          <label for="email">E-mail</label>
+          <p-iconfield iconPosition="left" class="w-full md:w-auto">
+            <p-inputicon>
+              <i class="pi pi-envelope"></i>
+            </p-inputicon>
+            <input class="w-full" id="email" type="email" pInputText formControlName="email"
+              placeholder="Digite seu e-mail" />
+          </p-iconfield>
+
+          <label for="senha">Senha</label>
+          <div class="password-input-container">
+            <i class="pi pi-lock lock-icon"></i>
+            <input [type]="showPassword ? 'text' : 'password'" id="senha" pInputText formControlName="password"
+              placeholder="Digite sua senha" />
+            <i [class]="showPassword ? 'pi pi-eye-slash eye-icon' : 'pi pi-eye eye-icon'"
+              (click)="togglePasswordVisibility()">
+            </i>
+          </div>
+        </div>
+
+        <div class="options">
+          <div class="lembrar-login">
+            <p-checkbox binary="true" class="remember-checkbox"></p-checkbox>
+            <label for="lembrarLogin">Lembrar de mim</label>
+          </div>
+          <a class="forgot-password" href="#">Esqueceu a senha?</a>
+        </div>
+
+        @if (loginError) {
+        <div class="p-error login-error-message">
+          <i class="pi pi-exclamation-circle"></i>
+          <span>{{ loginError }}</span>
+        </div>
+        }
+
+        <button pButton type="submit" label="Acesse sua conta" class="submit-btn" [loading]="isLoading"></button>
+      </p-card>
+    </form>
+  </div>
+</div>
